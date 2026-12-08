@@ -1,0 +1,22 @@
+name: Sync fork
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # every 30 minutes
+  workflow_dispatch:          # lets you run it by hand too
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge upstream
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git pull --no-rebase https://github.com/Hiranya-17/Audito.git main
+          git push
